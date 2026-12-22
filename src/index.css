@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #09090e;
+  --color-surface: #11111a;
+  --color-surface-elevated: #171724;
+  --color-cyan-glow: #00f0ff;
+  --color-violet-glow: #8a2be2;
+}
+
+@layer base {
+  html {
+    background-color: #09090e;
+    color: #f2f4f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #09090e;
+    color: #f2f4f8;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Crisp glassmorphism panel surface over dynamic creative backdrop */
+.glass-panel {
+  background: rgba(14, 14, 24, 0.74);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.8);
+}
+
+.glass-panel-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 240, 255, 0.36);
+  background: rgba(21, 21, 36, 0.86);
+  transform: translateY(-2px);
+}
+
+/* Layered obsidian mesh base */
+.studio-backdrop {
+  background-color: #09090e;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% 6%, rgba(0, 240, 255, 0.14), transparent 68%),
+    radial-gradient(ellipse 65% 45% at 85% 12%, rgba(138, 43, 226, 0.16), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 50% 92%, rgba(37, 99, 235, 0.12), transparent 70%);
+}
+
+/* Creative 3D perspective studio grid + dot matrix */
+.studio-grid {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 43, 226, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px, 64px 64px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 35%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 35%, black 35%, transparent 100%);
+}
+
+/* Horizon perspective grid accent */
+.studio-horizon-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 43, 226, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(680px) rotateX(68deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 88%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 88%);
+}
+
+/* Animated aurora glow orbs */
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, 4vh, 0) scale(1.1);
+  }
+}
+
+@keyframes orbital-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-aurora-a {
+  animation: aurora-drift-a 16s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: aurora-drift-b 20s ease-in-out infinite;
+}
+
+.animate-orbital-slow {
+  animation: orbital-spin 42s linear infinite;
+}
+
+/* Soft neon button glow on hover */
+.cyan-glow-btn {
+  box-shadow: 0 0 24px -6px rgba(0, 240, 255, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyan-glow-btn:hover {
+  box-shadow: 0 0 32px -4px rgba(0, 240, 255, 0.78);
+  filter: brightness(1.06);
+}
+
+/* Marquee divider ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle floating motion for hero accent visuals */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-float-slow,
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-orbital-slow {
+    animation: none;
+  }
+
+  .glass-panel-hover:hover {
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090e;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.42);
+}
